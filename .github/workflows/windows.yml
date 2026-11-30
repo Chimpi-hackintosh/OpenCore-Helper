@@ -19,6 +19,7 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip check
       - run: python -m ruff check main.py openhelper scripts tests --exclude openhelper/vendor
       - run: python -m pytest -q
       - run: python -m compileall -q openhelper main.py
@@ -36,6 +37,7 @@ jobs:
           architecture: x64
           cache: pip
       - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip check
       - run: python -m pytest -q
       - name: Exercise CustomTkinter views in both languages
         run: python scripts/gui_smoke.py --screenshots artifacts/screenshots
