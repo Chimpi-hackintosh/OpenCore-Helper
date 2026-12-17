@@ -197,7 +197,7 @@
   "invalid_smbios": "Invalid SMBIOS field: {detail}",
   "nav_assistant": "Chimpi Assistant",
   "assistant_title": "Chimpi Assistant",
-  "assistant_intro": "Local assistant powered by Ollama. Conversations are processed on your computer and are not sent to a cloud AI service",
+  "assistant_intro": "Local Ollama assistant. Install a model with `ollama pull llama3.2`. Conversations stay on this computer and are not sent to a cloud AI service",
   "assistant_model": "Ollama model",
   "assistant_ollama_checking": "Checking Ollama…",
   "assistant_internet_checking": "Checking internet connection…",
