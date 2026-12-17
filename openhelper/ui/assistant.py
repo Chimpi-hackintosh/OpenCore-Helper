@@ -175,7 +175,7 @@ class AssistantPanel(ctk.CTkFrame):
             online = False
             try:
                 request = urllib.request.Request(
-                    "https://clients3.google.com/generate_204", method="HEAD",
+                    "https://clients3.google.com/generate_204", method="GET",
                     headers={"User-Agent": "OpenCore-Helper/3"}
                 )
                 with urllib.request.urlopen(request, timeout=3):
