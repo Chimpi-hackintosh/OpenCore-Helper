@@ -26,6 +26,7 @@ from openhelper.i18n import Translator
 from openhelper.paths import data_root
 from openhelper.storage import Settings
 from openhelper.ui.editor import PlistEditor
+from openhelper.ui.assistant import AssistantPanel
 
 
 class Application(ctk.CTk):
@@ -81,6 +82,7 @@ class Application(ctk.CTk):
         self._build_recovery()
         self._build_reports()
         self._build_settings()
+        self._build_assistant()
         self.editor = PlistEditor(self.content, self)
         self.pages["editor"] = self.editor
         footer = ctk.CTkFrame(self.main_area, fg_color="transparent")
@@ -110,7 +112,7 @@ class Application(ctk.CTk):
                      text_color=("#1d4ed8", "#60a5fa")).pack(pady=(30, 0))
         ctk.CTkLabel(side, text="OpenCore Helper", font=ctk.CTkFont(size=17, weight="bold")).pack(pady=(0, 4))
         ctk.CTkLabel(side, text=self.t("workspace_label"), text_color=("#53647b", "#99abc5")).pack(pady=(0, 28))
-        for key in ("home", "editor", "efi", "hardware", "downloads", "recovery", "reports", "settings"):
+        for key in ("home", "editor", "efi", "hardware", "downloads", "recovery", "reports", "settings", "assistant"):
             button = ctk.CTkButton(side, text=self.t(f"nav_{key}"), anchor="w", width=174, height=40,
                                    fg_color="transparent", text_color=("#223956", "#c9d8ef"),
                                    hover_color=("#d4e1f2", "#203450"),
@@ -278,6 +280,12 @@ class Application(ctk.CTk):
             self.tool_entries[name] = entry
         self.button_row(frame, 9, [("save_settings", self.save_settings), ("launch_ocat", self.open_ocat)])
         self.note(frame, "ocat_note", 10)
+
+
+    def _build_assistant(self):
+        frame = self.page("assistant")
+        self.assistant_panel = AssistantPanel(frame, self)
+        self.assistant_panel.pack(fill="both", expand=True)
 
     def show_page(self, name):
         for key, frame in self.pages.items():
