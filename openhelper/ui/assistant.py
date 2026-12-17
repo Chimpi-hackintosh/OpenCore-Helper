@@ -197,6 +197,8 @@ class AssistantPanel(ctk.CTkFrame):
                     else:
                         self.network_label.configure(text=self.app.t("assistant_offline"))
                         self.offline_canvas.grid()
+                elif event in ("answer", "chat_error"):
+                    self._handle_chat_result(event, value)
                 elif event == "ollama":
                     if value is None:
                         self.connection_label.configure(
