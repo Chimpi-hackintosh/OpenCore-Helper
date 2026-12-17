@@ -197,7 +197,7 @@
   "invalid_smbios": "Campo SMBIOS inválido: {detail}",
   "nav_assistant": "Chimpi Assistente",
   "assistant_title": "Chimpi Assistente",
-  "assistant_intro": "Assistente local com Ollama. As conversas são processadas no seu computador e não são enviadas para um serviço de IA na nuvem",
+  "assistant_intro": "Assistente local com Ollama. Instale um modelo com `ollama pull llama3.2`. As conversas são processadas no computador e não são enviadas para uma IA na nuvem",
   "assistant_model": "Modelo Ollama",
   "assistant_ollama_checking": "Verificando Ollama…",
   "assistant_internet_checking": "Verificando conexão com a internet…",
