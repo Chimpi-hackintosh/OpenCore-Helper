@@ -210,7 +210,7 @@
   "assistant_welcome": "Hello! I'm Chimpi Assistant. Start Ollama and choose an installed model to chat with me",
   "assistant_placeholder": "Ask about OpenCore, EFI, config.plist…",
   "assistant_send": "Send",
-  "assistant_google_configured": "Google OAuth: Client ID received and configured",
+  "assistant_google_configured": "Google OAuth: Client ID received · authorization flow pending",
   "assistant_github_pending": "GitHub OAuth: waiting for application configuration",
   "assistant_oauth_note": "Account OAuth is not active yet. Never paste client_secret values, authorization codes or tokens into this chat",
   "assistant_system": "System",
