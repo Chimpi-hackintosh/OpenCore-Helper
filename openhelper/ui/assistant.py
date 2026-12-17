@@ -144,18 +144,30 @@ class AssistantPanel(ctk.CTkFrame):
             return
         if self.internet_online is False:
             self.animation_step = (self.animation_step + 1) % 24
-            offset = -3 if self.animation_step % 2 else 3
-            for item in self.robot_parts:
-                self.offline_canvas.move(item, offset, 0)
-            if self.animation_step in (8, 9, 10, 11):
-                for index, item in enumerate(self.robot_sparks):
-                    self.offline_canvas.move(item, (-2 + index) * 2, (index + 1) * 2)
-            if self.animation_step == 12:
-                self.offline_canvas.itemconfigure(self.robot_parts[0], fill="#475569")
-            if self.animation_step == 0:
-                self.offline_canvas.itemconfigure(self.robot_parts[0], fill="#93c5fd")
-                for item in self.robot_sparks:
-                    self.offline_canvas.coords(item, 190, 86, 198, 94)
+            step = self.animation_step
+            shake = -2 if step % 2 else 2
+            spread = max(0, step - 10)
+            self.offline_canvas.coords(self.robot_parts[0], 214 + shake, 48 - spread,
+                                       286 + shake, 112 - spread)
+            self.offline_canvas.coords(self.robot_parts[1], 222 + shake, 112 + spread,
+                                       278 + shake, 150 + spread)
+            self.offline_canvas.coords(self.robot_parts[2], 230 + shake - spread, 72 - spread,
+                                       242 + shake - spread, 84 - spread)
+            self.offline_canvas.coords(self.robot_parts[3], 258 + shake + spread, 72 - spread,
+                                       270 + shake + spread, 84 - spread)
+            self.offline_canvas.coords(self.robot_parts[4], 250 + shake, 48 - spread,
+                                       250 + shake, 36 - spread)
+            self.offline_canvas.coords(self.robot_parts[5], 244 + shake, 28 - spread,
+                                       256 + shake, 40 - spread)
+            self.offline_canvas.coords(self.robot_sparks[0], 190 - spread, 86 - spread,
+                                       198 - spread, 94 - spread)
+            self.offline_canvas.coords(self.robot_sparks[1], 300 + spread, 110 + spread,
+                                       308 + spread, 118 + spread)
+            self.offline_canvas.coords(self.robot_sparks[2], 204 - spread, 140 + spread,
+                                       212 - spread, 148 + spread)
+            self.offline_canvas.itemconfigure(
+                self.robot_parts[0], fill="#475569" if step >= 12 else "#93c5fd"
+            )
         self.after(180, self._animate_robot)
 
     def _check_connections(self):
